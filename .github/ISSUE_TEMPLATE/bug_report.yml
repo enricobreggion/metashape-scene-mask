@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a crash, failed photo, or incorrect mask
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Explain whether Metashape closed, a worker stopped, or a photo failed.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, plugin/Metashape/Python/PyTorch versions, CPU/GPU, RAM, and memory mode.
+    validations:
+      required: true
+  - type: textarea
+    id: workload
+    attributes:
+      label: Workload and reproduction
+      description: Photo count, dimensions, format, selected settings, and steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted diagnostic excerpt
+      description: Remove client imagery, private paths, names, and tokens before sharing logs.
