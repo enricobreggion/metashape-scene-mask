@@ -67,46 +67,32 @@ for intersection, XOR, removal and inversion. The panel stays open between runs.
 
 ## Reuse an analysis
 
-```mermaid
-flowchart LR
-    A[Photo] --> B{Matching analysis?}
-    B -->|Yes| C[Compose selected classes]
-    B -->|No| D{AI allowed?}
-    D -->|Yes| E[Local Mask2Former]
-    D -->|No| F[Skip photo]
-    E --> C
-    E -. Save if enabled .-> G[(Local cache)]
-    C --> H[Expand mask] --> I[Apply operation in Metashape]
-```
+**Start with All 150** if you want to change categories later. The AI checks all
+150 classes together, even when you select only vegetation. The **Cache format**
+determines what you can reuse.
 
-
-| Cache format | Best use | What changes can require AI |
+| Format | What you can do later without running AI again | Disk use |
 |---|---|---|
-| All 150 (default) | Combine individual masks at fixed thresholds | New thresholds |
-| Compact | Repeat the original selection or common presets | Other combinations or thresholds |
-| Full | Recalculate joint scores for any selection and threshold | Changes to the image or analysis geometry |
+| **All 150** (default) | Pick any classes and combine their saved masks. Keep the same detection thresholds. | Low |
+| **Compact** | Reuse your original selection or a [built-in preset](docs/CACHE.md#compact-presets) at the same thresholds. | Lowest |
+| **Full** | Pick any classes and adjust how sensitive detection is. The plugin recalculates the mask from the saved scores. | Highest |
 
-All formats allow changes to expansion. All 150 preserves joint results for the
-initial selection and presets. New combinations use a binary union, which can miss
-pixels where multiple weak scores would pass the threshold together. Full stores
-the most data. All modes require a matching source and view plan.
+All three let you change mask expansion and switch between **Add**, **Subtract**
+and **Replace**. Use **Full** if you want to experiment with detection thresholds
+or [how the model combines weak detections](docs/CACHE.md#how-all-150-and-full-differ).
 
-To add buildings after a vegetation run, select Buildings & parts, choose Add and
-apply again. **Saved analysis only** guarantees that missing photos are skipped
-without starting AI. Use **Cache → Manage cache → Convert Full to All 150** to convert
-existing Full entries offline. Originals are kept by default. See [Cache](docs/CACHE.md).
+### Add buildings after masking vegetation
 
-The model combines global context with overlapping tiles and rotated fine views.
-Thin objects can be missed. Expansion grows detected regions and can cover adjacent
-surfaces. Review representative photos before committing to a large batch.
+1. **First run** — In **Cache**, choose **All 150**, enable **Save analysis for reuse**
+   and leave **Analysis source** on **Reuse saved analysis**. Select **Vegetation** and apply.
+2. **Next run** — Keep **All 150**, the same photos and thresholds. Select only
+   **Buildings & parts** and choose **Add to mask (union)** to keep the vegetation mask.
+3. Set **Analysis source** to **Saved analysis only (never start AI)** and click **Apply**.
+   Photos without a matching analysis are skipped and their masks stay unchanged.
 
-### How much space does it take?
-
-![Allocated space in KiB for Compact and All 150 across three photos](docs/assets/storage.svg)
-
-Three 5280 × 3956 photos, each with a Full entry of about 458 MB. The bars show
-allocated file space excluding directories and locks. Storage varies with scene
-complexity and settings. See [measurements and replay checks](docs/TESTING.md#compact-storage-sample).
+The progress bar still moves while Scene Mask reads the cache and applies masks.
+If the progress window shows **AI: 0**, no photos needed a new analysis.
+[Cache settings, storage and troubleshooting →](docs/CACHE.md)
 
 ## Large batches and recovery
 
