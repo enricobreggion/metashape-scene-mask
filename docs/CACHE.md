@@ -2,38 +2,64 @@
 
 ## Choose a save format
 
-**All 150** is the default for new installations. One inference pass per view
-provides every class. The cache stores one binary mask per class at the current
-thresholds and marks absent classes as empty. It also retains the initial selection
-and Compact presets with their original joint scores. Any other combination uses
-the union of the selected individual masks before closing and expansion. This can
-miss pixels where several individually weak scores exceed the threshold together.
-For example, scores of 0.30 and 0.25 both fall below 0.48, while their sum passes.
-Use Full for joint scoring of arbitrary combinations or for changing thresholds.
+**Cache format** controls what you keep for each photo. **Analysis source** controls
+whether the plugin may run AI when you click **Apply**. For a first run, enable
+**Save analysis for reuse** and choose **Reuse saved analysis**.
 
-**Compact** stores original-resolution binary
-masks before gap closing and expansion, packed to one bit per pixel and compressed
-without loss. It preserves the exact selected mask. Change expansion and boolean
-operations freely. Computing the extra presets adds CPU work during the first run.
+| What do you want to change later? | Compact | All 150 | Full |
+|---|---|---|---|
+| Expansion or mask operation | Yes | Yes | Yes |
+| Switch from Vegetation to Buildings & parts | Yes, both are presets | Yes | Yes |
+| Try a new combination such as trees and cars | Only if saved together | Yes | Yes |
+| Adjust Tile threshold or Global threshold | No | No | Yes |
 
-The saved selections include the current combination, the seven main groups
-(excluding Other model classes), Vegetation together with Buildings & parts,
-person, car, pole, streetlight, car plus van, and the single building class.
-The combined preset is scored directly because combining separate masks can give
-different results near boundaries. Compact stores one current custom combination
-alongside presets per photo and threshold pair. Saving a different custom combination
-at those thresholds replaces the previous custom slot.
+The table assumes the same photos and analysis settings, with the original cache
+still available. Lowering a threshold includes more possible detections. Increasing
+expansion only grows areas already detected.
 
-**Full** keeps FP32 probabilities for every view and all 150 classes. Choose it for
-arbitrary combinations or threshold adjustments. It requires substantially more disk.
-Older formats remain readable. The save choice applies to new analyses. Existing full
-archives stay usable and are not converted automatically. Use Run AI again with Compact
-to write compact entries. To reclaim old space, first verify compact replay in a
-separate cache folder, then clear the old folder through Manage cache if desired.
+## How All 150 and Full differ
 
-If no exact compact selection matches, the worker tries a compatible full archive.
-Without either, Reuse runs AI again and Saved analysis only reports a miss.
-A changed score threshold requires a matching compact entry or a full archive.
+**All 150** saves a yes/no mask for each class. When you select a new combination,
+a pixel is included if any of the selected masks includes it. The original selection
+and built-in presets have their own masks, calculated together during analysis.
+
+**Full** keeps the model's scores for every class in each view. It can add up the
+scores before deciding which pixels to include. For example, if a pixel scores 0.30
+for one class and 0.25 for another, neither reaches a threshold of 0.48 alone.
+Together they score 0.55. Full includes that pixel, while combining two individual
+All 150 masks misses it. This matters most around uncertain edges.
+
+## Compact presets
+
+**Compact** saves the original selection and these ready-made masks at the current
+thresholds. It saves space by leaving out the remaining individual classes.
+
+- Each of the seven main groups, excluding Other model classes
+- Vegetation together with Buildings & parts
+- Person, car, pole, streetlight and building as separate masks
+- Car and van together
+
+There is one custom selection per photo and threshold pair. Saving a new custom
+selection at the same thresholds replaces the previous custom selection.
+
+## Why did processing start again?
+
+Every **Apply** checks the photos and builds masks, even when AI stays off.
+Choose **Saved analysis only** to skip photos without a match. To fill gaps instead,
+choose **Reuse saved analysis**. The progress window counts replays and AI photos separately.
+
+If a photo is skipped or needs AI again, check the following.
+
+1. **Cache folder and format.** Use the same folder and format as before. Changing
+   the format does not convert existing entries. Only **All 150** looks for All 150
+   entries. It can also use Full or a matching Compact entry. **Compact** and **Full**
+   check their own format first, then each other.
+2. **Selection and thresholds.** Compact needs a saved selection. Both Compact and
+   All 150 need matching Tile and Global thresholds.
+3. **Photo and views.** Editing the image or changing tile size, overlap or rotated
+   views requires a fresh analysis. Renaming an unchanged photo is fine.
+4. **Available space.** Check the run report for storage warnings. Older entries
+   may have been removed to stay within the disk limit.
 
 ## Convert Full to All 150
 
@@ -50,25 +76,6 @@ successfully verified destination. Failed or busy entries retain their Full data
 Conversion requires temporary headroom under the disk quota and never evicts other entries.
 Cancel keeps completed work. Choose All 150 and Saved analysis only for replay without AI.
 The regular replay workflow still checks the original photo fingerprint.
-
-Changing image content, the neural view plan or score thresholds can require a new
-analysis. Adjusting expansion and boolean operations requires no new inference.
-
-## Adding another class
-
-For example, first select Vegetation and enable **Save analysis for reuse**. On the next
-run choose Buildings & parts and **Add to mask**. With **Reuse saved analysis** the
-worker processes matching photos first, then runs AI only for missing or damaged entries.
-Choose **Saved analysis only** to guarantee zero AI calls. A missing photo is reported
-and its mask stays unchanged. Select both groups for **Replace** if you want to rebuild both.
-
-The progress window counts cache matches, completed replays, AI photos and saves.
-Multi-photo Reuse runs with saving enabled check source content and manifest presence first. Compact also checks selection membership. Read-only runs skip this preliminary scan. Full validation
-happens on replay. A progress bar also runs during replay because the worker must decode
-the views and compose the new mask. Each Apply starts a new worker even on a full hit.
-The final estimate uses average bytes per newly saved photo. For example, 16 photos
-at 440 MiB each need about 6.9 GiB. A 10 GiB custom limit allows some variation.
-The cache can only reuse entries still present on disk.
 
 ## Controls
 
@@ -98,6 +105,13 @@ An installed worker environment is required even for replay. Clear and Invert op
 directly inside Metashape and do not need that environment or the source file contents.
 
 ## Disk use and cleanup
+
+![Compact used 224–348 KiB per photo and All 150 used 588–920 KiB](assets/storage.svg)
+
+In this [three-photo sample](TESTING.md#compact-storage-sample), each 5280 × 3956
+photo used less than 1 MiB in All 150 and about 458 MB in Full. For a large batch,
+try a few representative photos first and use the run report’s average size per
+saved photo to estimate the space you need.
 
 In Full mode, saving all predictions adds compression and disk I/O to the first analysis. Large,
 high-resolution photos can consume hundreds of MiB or several GiB each, depending on
