@@ -148,7 +148,10 @@ See [Architecture](docs/ARCHITECTURE.md), [Contributing](CONTRIBUTING.md), and
 
 ## License and credits
 
-Maintained by [@enricobreggion](https://github.com/enricobreggion). Cite the [software](CITATION.cff),
+Maintained by [@enricobreggion](https://github.com/enricobreggion).
+The plugin was written with assistance from [OpenAI Codex](https://openai.com/codex/).
+
+Cite the [software](CITATION.cff),
 [Mask2Former and ADE20K](docs/REFERENCES.md) when using this project in research.
 
 The plugin source is available under the [MIT license](LICENSE). Metashape is proprietary
