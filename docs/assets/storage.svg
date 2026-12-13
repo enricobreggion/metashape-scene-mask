@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="304" viewBox="0 0 820 304" role="img" aria-labelledby="heading">
+<rect width="820" height="304" rx="14" fill="#101e33"/>
+<g font-family="Arial, sans-serif" fill="#eef5ff" font-size="16">
+<text id="heading" x="30" y="40" font-weight="bold" font-size="21">Disk space per photo · KiB</text>
+<circle cx="542" cy="34" r="6" fill="#56daba"/><text x="557" y="40">Compact</text>
+<circle cx="674" cy="34" r="6" fill="#8bb4ff"/><text x="689" y="40">All 150</text>
+<path d="M130 64v198" stroke="#304058"/><text fill="#bdcde0" x="130" y="286" text-anchor="middle">0</text>
+<path d="M280 64v198" stroke="#304058"/><text fill="#bdcde0" x="280" y="286" text-anchor="middle">250</text>
+<path d="M430 64v198" stroke="#304058"/><text fill="#bdcde0" x="430" y="286" text-anchor="middle">500</text>
+<path d="M580 64v198" stroke="#304058"/><text fill="#bdcde0" x="580" y="286" text-anchor="middle">750</text>
+<path d="M730 64v198" stroke="#304058"/><text fill="#bdcde0" x="730" y="286" text-anchor="middle">1000</text>
+<text x="30" y="99">Photo 1</text>
+<rect x="130" y="74" width="134.4" height="16" rx="3" fill="#56daba"/><text x="274.4" y="88">224</text>
+<rect x="130" y="97" width="352.8" height="16" rx="3" fill="#8bb4ff"/><text x="492.8" y="111">588</text>
+<text x="30" y="167">Photo 2</text>
+<rect x="130" y="142" width="208.8" height="16" rx="3" fill="#56daba"/><text x="348.8" y="156">348</text>
+<rect x="130" y="165" width="552.0" height="16" rx="3" fill="#8bb4ff"/><text x="692.0" y="179">920</text>
+<text x="30" y="235">Photo 3</text>
+<rect x="130" y="210" width="189.6" height="16" rx="3" fill="#56daba"/><text x="329.6" y="224">316</text>
+<rect x="130" y="233" width="537.6" height="16" rx="3" fill="#8bb4ff"/><text x="677.6" y="247">896</text>
+</g></svg>
