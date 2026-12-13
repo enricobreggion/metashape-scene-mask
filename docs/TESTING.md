@@ -1,6 +1,6 @@
 # Validation record
 
-Recorded on **13 December 2026** during **1.0.0** development, including the final release candidate.
+Recorded on **13 December 2026** for **1.0.0**.
 These local results are separate from [GitHub Actions](https://github.com/enricobreggion/metashape-scene-mask/actions).
 
 ## Automated regression checks
@@ -55,14 +55,13 @@ hashes source bytes, decompresses predictions and composes native-size masks on 
 
 ## Local timing sample
 
-On Apple MPS, a generated 5280 × 3956 image with 147 views took 30.85 seconds before
-and 19.13 seconds after overlapping compression and scoring with inference. Both runs
-used 74 forward calls and produced identical PNG bytes. For a separate cached 147-view
-image, reading and scoring fell from 1.46 to 0.40 seconds. Finishing took another
-0.31 seconds in each case. The output mask hashes matched. These are single samples,
-excluding host import and batch preflight. Actual time varies by hardware and image.
+On Apple MPS, processing a generated 5280 × 3956 image with 147 views took
+19.13 seconds with 74 model forward calls. For a separate cached 147-view image,
+reading and scoring took 0.40 seconds and mask finishing took another 0.31 seconds.
+These are single samples excluding host import and batch preflight. Actual time
+varies by hardware and image.
 
-Reproduce the new checks in the appropriate installed environment:
+Reproduce these checks in the appropriate installed environment:
 
 ```sh
 python -m unittest discover -s tests -v
@@ -113,7 +112,7 @@ building, wall and windowpane combination in fresh workers without loading Torch
 Offline conversion was tested on 16 Full entries. Tests cover missing sources, existing destinations, quota exhaustion, cancellation, corrupt copies, optional removal and the Qt button.
 
 
-## Release candidate 5 review
+## Recovery and replay checks
 
 The regression suite includes a failed GPU initialization followed by a crashing CPU
 worker, failed archive replacement with restoration of the previous data, and Compact
