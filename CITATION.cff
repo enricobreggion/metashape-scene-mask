@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software and credit the underlying model and dataset separately."
+type: software
+title: Metashape Scene Mask
+authors:
+  - name: enricobreggion
+    website: https://github.com/enricobreggion
+version: 1.0.0
+repository-code: "https://github.com/enricobreggion/metashape-scene-mask"
+license: MIT
+keywords:
+  - photogrammetry
+  - semantic segmentation
+  - metashape
